@@ -1,0 +1,92 @@
+.recipe-detail {
+  background: var(--card);
+  border-radius: .5rem;
+  box-shadow: 0 6px 24px rgba(0,0,0,.08);
+  max-width: 900px; /* constrain width to keep images crisp */
+  margin: 0 auto;   /* center within page */
+}
+
+/* Helper to align other elements (like the back link) with the card width */
+.detail-width { max-width: 900px; margin: 0 auto; }
+
+.recipe-detail .hero {
+  width: 100%;
+  aspect-ratio: 3 / 1; /* shorter banner on desktop */
+  max-height: 320px;
+}
+
+@media (max-width: 768px) {
+  .recipe-detail .hero {
+    aspect-ratio: 16 / 9; /* a bit taller on mobile for visibility */
+    max-height: 260px;
+  }
+}
+
+.recipe-detail .hero img { border-top-left-radius: .5rem; border-top-right-radius: .5rem; }
+
+.ingredients-list .bullet { color: var(--foreground); line-height: 1.2; }
+
+.instructions-list { counter-reset: step; }
+.instructions-list li { padding-left: .25rem; }
+
+/* Horizontal divider between sections */
+.section-hr {
+  border: 0;
+  height: 1px;
+  background: color-mix(in oklch, var(--foreground) 15%, transparent);
+  opacity: .5;
+}
+
+/* Back link styling - matching navbar hover */
+.back-link {
+  color: var(--foreground);
+  transition: color 0.2s ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  color: var(--bs-primary);
+}
+
+/* Section headings underline */
+.section-heading {
+  padding-bottom: .5rem;
+  border-bottom: 2px solid color-mix(in oklch, var(--foreground) 20%, transparent);
+}
+
+/* Icon-only edit/delete buttons matching list card style */
+.btn-edit,
+.btn-delete {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .btn-edit,
+  .btn-delete {
+    font-size: 0.9rem;
+  }
+}
+
+.btn-edit:hover {
+  background-color: color-mix(in oklch, var(--foreground) 15%, transparent);
+  color: var(--foreground);
+  outline: none;
+}
+
+.btn-edit:focus {
+  outline: none;
+}
+
+.btn-delete {
+  color: var(--destructive);
+}
+
+.btn-delete:hover {
+  background-color: var(--destructive);
+  color: var(--destructive-foreground);
+  outline: none;
+}
+
+.btn-delete:focus {
+  outline: none;
+}

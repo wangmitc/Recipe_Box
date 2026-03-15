@@ -1,0 +1,25 @@
+.carousel-arrow-custom:disabled {
+	background: rgb(127, 126, 126);
+	cursor: not-allowed;
+}
+.carousel-arrow-custom {
+	width: 2rem;
+	height: 2rem;
+	background: color-mix(in oklab, var(--primary) 100%, transparent);
+	transition: background 0.2s;
+}
+.carousel-arrow-custom:hover {
+  background: color-mix(in oklab, var(--primary) 80%, transparent);
+}
+
+.recipe-card {
+	cursor: pointer;
+	transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.recipe-card:hover,
+.recipe-card:focus-visible {
+	transform: translateY(-3px);
+	box-shadow: 0 6px 24px rgba(0,0,0,.18);
+	border-color: color-mix(in oklch, var(--foreground) 12%, transparent);
+}

@@ -1,0 +1,27 @@
+.home-container {
+  min-height: 100vh;
+}
+
+.home-hero-img {
+  width: 22rem;
+  max-width: 90vw;
+}
+
+.home-title {
+  font-size: 4rem;
+  color: #a85a1a;
+}
+
+.home-subtitle {
+  font-size: 1.1rem;
+  color: #7c5c3a;
+}
+
+.home-recommended {
+  max-width: 56.25rem;
+}
+
+.home-recommended-title {
+  font-size: 1.5rem;
+  color: #4e2e0e;
+}

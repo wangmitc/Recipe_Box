@@ -1,0 +1,29 @@
+<div class="offcanvas-header border-bottom">
+  <h5 class="offcanvas-title">Menu</h5>
+  <button type="button" class="btn-close" aria-label="Close" (click)="closeDrawer()"></button>
+</div>
+<div class="offcanvas-body">
+  <ul class="nav flex-column gap-2">
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center gap-2 rounded px-3 py-2 text-body" routerLink="/home"
+        routerLinkActive="active" (click)="closeDrawer()">
+        <ng-icon name="tablerHome" size="22"></ng-icon>
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center gap-2 rounded px-3 py-2 text-body" routerLink="/recipes"
+        routerLinkActive="active" (click)="closeDrawer()">
+        <ng-icon name="tablerBook" size="22"></ng-icon>
+        <span>Recipes</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center gap-2 rounded px-3 py-2 text-body" routerLink="/ingredients"
+        routerLinkActive="active" (click)="closeDrawer()">
+        <ng-icon name="tablerApple" size="22"></ng-icon>
+        <span>Ingredients</span>
+      </a>
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,39 @@
+<div class="app-container">
+  <div class="py-4 h-100">
+    <h1 class="display-5 fw-semibold mb-2">{{ title }}</h1>
+    <div class="text-body-secondary fs-5">{{ subtitle }}</div>
+
+    <div class="my-4 d-flex align-items-stretch gap-3 flex-column flex-md-row">
+      <div class="flex-grow-1">
+        <app-search-bar (search)="onSearch($event)" [placeholderText]="searchPlaceholder"></app-search-bar>
+      </div>
+      @if (showTopAddButton) {
+      <button class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 flex-shrink-0 align-self-start"
+        [routerLink]="addButtonLink"
+        [attr.aria-label]="'Add new ' + addButtonText.toLowerCase()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="me-2" fill="currentColor"
+          viewBox="0 0 16 16" aria-hidden="true">
+          <path fill-rule="evenodd"
+            d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z" />
+        </svg>
+        <span class="fs-6">{{ addButtonText }}</span>
+      </button>
+      }
+    </div>
+
+    @if (itemsLength === 0 && !loading) {
+    <div class="py-5 my-4 text-center text-body-secondary">
+      <h5 class="mb-2">No items yet</h5>
+      <div>Add your first item to get started.</div>
+    </div>
+    } @else if (loading) {
+    <div class="py-5 my-4 text-center text-body-secondary">
+      <h5 class="mb-2">Loading...</h5>
+    </div>
+    } @else {
+    <div class="row g-4">
+      <ng-content select="[grid]"></ng-content>
+    </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,38 @@
+/* Override Bootstrap modal to use theme colors */
+.modal-content {
+  background-color: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.modal-header {
+  border-bottom: none;
+}
+
+.modal-title {
+  /* font-family: var(--font-serif); */
+  color: var(--foreground);
+}
+
+.modal-footer {
+  border-top: none;
+}
+
+/* Custom button variants to match theme */
+.btn-danger {
+  --bs-btn-color: var(--destructive-foreground);
+  --bs-btn-bg: var(--destructive);
+  --bs-btn-border-color: var(--destructive);
+  --bs-btn-hover-bg: color-mix(in oklch, var(--destructive) 90%, black);
+  --bs-btn-hover-border-color: color-mix(in oklch, var(--destructive) 88%, black);
+  --bs-btn-active-bg: color-mix(in oklch, var(--destructive) 80%, black);
+  --bs-btn-active-border-color: color-mix(in oklch, var(--destructive) 78%, black);
+}
+
+.btn-secondary {
+  --bs-btn-color: var(--foreground);
+  --bs-btn-bg: var(--card);
+  --bs-btn-border-color: var(--sidebar-ring);
+  --bs-btn-hover-bg: color-mix(in oklab, var(--primary) 20%, transparent);
+  --bs-btn-hover-border-color: var(--sidebar-ring);
+}

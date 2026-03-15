@@ -1,0 +1,28 @@
+<div class="home-container d-flex flex-column align-items-center pb-5">
+  <header class="d-flex flex-column align-items-center mt-5 mb-4">
+    <img src="images/Recipe-book-pana.svg" alt="Recipe Book" class="home-hero-img mb-3" />
+    <h1 class="home-title mb-2 text-center fw-bold">Recipe Box</h1>
+    <p class="home-subtitle mb-0 text-center fw-normal">Discover delicious recipes from your collection</p>
+  </header>
+
+  @if (recipes.length === 0) {
+  <div class="home-subtitle text-center mt-5 w-100">
+    You have no recipes yet. Start by adding some delicious recipes to your collection!
+  </div>
+  <div class="d-flex justify-content-center mt-4 w-100">
+    <button class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2" [routerLink]="['/recipes','add']" aria-label="Add new recipe">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="me-2" fill="currentColor"
+        viewBox="0 0 16 16" aria-hidden="true">
+        <path fill-rule="evenodd"
+          d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z" />
+      </svg>
+      <span class="fs-6">Add recipe</span>
+    </button>
+  </div>
+  } @else {
+  <section class="home-recommended w-100 mx-auto mt-4">
+    <h2 class="home-recommended-title mb-3 text-center fw-semibold">Recommended for You</h2>
+    <app-recipe-carousel [recipes]="recipes" (recipeSelected)="onRecipeSelected($event)"></app-recipe-carousel>
+  </section>
+  }
+</div>

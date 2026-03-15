@@ -1,0 +1,203 @@
+<div class="app-container">
+  <div class="mx-auto py-4 h-100">
+    <div class="row g-5">
+      <div class="col-12 col-lg-6">
+        <h1 class="fw-bold mb-4">{{ isEditMode ? 'Edit Recipe' : 'Add Recipe' }}</h1>
+        @if (loading) {
+        <div class="d-flex align-items-center justify-content-center py-5" aria-busy="true">
+          <div class="spinner-border me-2" role="status" aria-hidden="true"></div>
+          <span class="text-body-secondary">Loading…</span>
+        </div>
+        } @else {
+        <form class="vstack gap-3" [formGroup]="form" novalidate>
+          <div class="mb-2">
+            <label for="name" class="form-label">Recipe Name <span class="required-asterisk"
+                aria-hidden="true">*</span></label>
+            <input id="name" type="text" class="form-control" formControlName="name" placeholder="e.g., Apple Pie" />
+          </div>
+          <div class="mb-2">
+            <label for="picture" class="form-label">Image Link</label>
+            <input id="picture" type="url" class="form-control" formControlName="picture" placeholder="https://..." />
+          </div>
+
+          <div class="mb-2">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label mb-0">Ingredients <span class="required-asterisk"
+                  aria-hidden="true">*</span></label>
+              <button type="button" class="btn btn-primary btn-sm" (click)="navigateToAddIngredient()">
+                <ng-icon name="bootstrapPlus"></ng-icon> Create New
+              </button>
+            </div>
+            <div class="input-group mb-2 position-relative">
+              <span class="input-group-text"><ng-icon name="bootstrapSearch"></ng-icon></span>
+              <input #ingredientSearchInput type="text" class="form-control" [value]="searchTerm"
+                (input)="onSearchIngredients($any($event.target).value)" placeholder="Search ingredients..." />
+              @if (searchResults.length) {
+              <div class="ingredient-search-dropdown position-absolute w-100 start-0 top-100">
+                @for (ing of searchResults; track ing.id) {
+                <div class="ingredient-search-dropdown-item d-flex align-items-center gap-3 p-2"
+                  (click)="selectSearchResult(ing)">
+                  <img [src]="ing.picture || placeholder" alt="{{ ing.name }}"
+                    class="img-fluid rounded object-fit-cover ingredient-search-img" />
+                  <div class="flex-grow-1">
+                    <div class="fw-semibold">{{ ing.name }}</div>
+                    <div class="small text-body-secondary">{{ ing.kilojoulesPerUnit | number }} kJ per {{
+                      ing.unitOfMeasurement }}</div>
+                  </div>
+                </div>
+                <div class="ingredient-search-separator"></div>
+                }
+              </div>
+              }
+            </div>
+            @if (searching) {
+            <div class="small text-body-secondary mb-2">Searching…</div>
+            }
+            <div class="vstack gap-2 ingredient-list-scroll">
+              @for (ctrl of ingredientsControls.controls; track $index) {
+              <div class="d-flex align-items-center gap-2 p-2 border rounded-3" [formGroup]="$any(ctrl)">
+                <div class="flex-shrink-0">
+                  <img class="rounded object-fit-cover ingredient-row-img"
+                    [src]="ctrl.get('picture')?.value || placeholder" [alt]="ctrl.get('name')?.value || 'Ingredient'" />
+                </div>
+                <div class="flex-grow-1">
+                  <div class="fw-semibold">{{ ctrl.get('name')?.value || 'Ingredient' }}</div>
+                  <div class="small text-body-secondary">
+                    {{ ctrl.get('kilojoulesPerUnit')?.value | number }} kJ per {{ ctrl.get('unitOfMeasurement')?.value
+                    }}
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <input type="number" class="form-control form-control-sm ingredient-qty-input" min="0"
+                    formControlName="quantity" />
+                  <span class="text-body-secondary small">{{ ctrl.get('unitOfMeasurement')?.value }}</span>
+                  <button type="button" class="btn btn-x" (click)="removeIngredient($index)">
+                    <ng-icon name="bootstrapX"></ng-icon>
+                  </button>
+                </div>
+              </div>
+              }
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label for="instructions" class="form-label">Instructions <span class="required-asterisk"
+                aria-hidden="true">*</span></label>
+            <textarea id="instructions" rows="6" class="form-control" formControlName="instructions"
+              placeholder="Enter each step on a new line"></textarea>
+          </div>
+
+          <div class="d-flex gap-2 mt-2">
+            <button type="button" class="btn btn-cancel col-6" (click)="onCancel()">Cancel</button>
+            <button type="button" class="btn btn-save col-6" [disabled]="form.invalid"
+              (click)="onSaveClick()">Save</button>
+          </div>
+        </form>
+        }
+      </div>
+      <div class="d-none d-lg-block col-lg-6">
+        <h2 class="fw-bold mb-4 mt-5">Preview</h2>
+        <div>This is how your recipe will appear in your collection</div>
+        <div class="d-flex justify-content-center">
+          <div class="col-lg-8 mt-4 preview-scroll">
+            <div class="ratio ratio-1x1 rounded-top overflow-hidden bg-secondary-subtle">
+              <img class="w-100 h-100 object-fit-cover" [src]="previewRecipe?.picture || placeholder"
+                [alt]="previewRecipe?.name || 'Recipe image'" />
+            </div>
+            <div class="card border-0 shadow-sm preview-card rounded-top-0">
+              <div class="card-body">
+                <h3 class="h5 fw-semibold mb-2">{{ previewRecipe?.name }}</h3>
+                <p class="text-body-secondary mb-3">{{ ingredientsControls.length }} ingredient{{
+                  ingredientsControls.length === 1 ? '' : 's' }}</p>
+                <h4 class="h6 fw-semibold">Ingredients:</h4>
+                <ul class="list-unstyled mb-3">
+                  @for (ctrl of ingredientsControls.controls; track $index) {
+                  <li class="d-flex align-items-center py-1 border-bottom gap-3">
+                    <div class="flex-shrink-0">
+                      <img class="rounded object-fit-cover ingredient-preview-img"
+                        [src]="ctrl.get('picture')?.value || placeholder"
+                        [alt]="ctrl.get('name')?.value || 'Ingredient'" />
+                    </div>
+                    <div class="flex-grow-1">
+                      <div class="fw-semibold">{{ ctrl.get('name')?.value || 'Ingredient' }}</div>
+                      <div class="small text-body-secondary">
+                        {{ ctrl.get('kilojoulesPerUnit')?.value | number }} kJ per {{
+                        ctrl.get('unitOfMeasurement')?.value }}
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="text-body-secondary">{{ ctrl.get('quantity')?.value || 0 }} {{
+                        ctrl.get('unitOfMeasurement')?.value }}</span>
+                    </div>
+                  </li>
+                  }
+                </ul>
+                <h4 class="h6 fw-semibold">Instructions:</h4>
+                <ol class="mb-0">
+                  @for (line of splitLines(form.value.instructions); track $index) {
+                  <li class="py-1">{{ line }}</li>
+                  }
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-modal [isOpen]="isCancelModalOpen" title="Unsaved Changes" [buttons]="cancelModalButtons"
+  (modalClosed)="closeCancelModal()">
+  <p class="mb-0">You have unsaved changes. Are you sure you want to leave? All your changes will be lost.</p>
+</app-modal>
+
+<app-modal [isOpen]="isConfirmModalOpen" title="Confirm Recipe Information" [buttons]="confirmModalButtons"
+  (modalClosed)="closeConfirmModal()" [size]="'lg'">
+  <div class="mb-3">Please review the recipe information before saving.</div>
+  <div class="row g-3 align-items-start">
+    <div class="col-12 col-md-5">
+      <div class="ratio ratio-1x1 rounded overflow-hidden bg-secondary-subtle">
+        <img class="w-100 h-100 object-fit-cover" [src]="previewRecipe?.picture || placeholder"
+          [alt]="previewRecipe?.name || 'Recipe image'" />
+      </div>
+    </div>
+    <div class="col-12 col-md-7 recipe-detail-confirm-scroll">
+      <div class="mb-3">
+        <label class="form-label text-body-secondary mb-1">Name:</label>
+        <div class="fw-semibold">{{ previewRecipe?.name }}</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label text-body-secondary mb-1">Ingredients:</label>
+        <ul class="mb-0 ps-3">
+          @for (ctrl of ingredientsControls.controls; track $index) {
+          <li class="d-flex align-items-center gap-3 mb-2">
+            <div class="flex-shrink-0">
+              <img class="ingredient-modal-img rounded object-fit-cover" [src]="ctrl.get('picture')?.value || placeholder"
+                [alt]="ctrl.get('name')?.value || 'Ingredient'" />
+            </div>
+            <div class="flex-grow-1">
+              <div class="fw-semibold">{{ ctrl.get('name')?.value || 'Ingredient' }}</div>
+              <div class="small text-body-secondary">
+                {{ ctrl.get('kilojoulesPerUnit')?.value | number }} kJ per {{ ctrl.get('unitOfMeasurement')?.value }}
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="text-body-secondary">{{ ctrl.get('quantity')?.value || 0 }} {{
+                ctrl.get('unitOfMeasurement')?.value }}</span>
+            </div>
+          </li>
+          }
+        </ul>
+      </div>
+      <div>
+        <label class="form-label text-body-secondary mb-1">Instructions:</label>
+        <ol class="mb-0">
+          @for (line of splitLines(form.value.instructions); track $index) {
+          <li>{{ line }}</li>
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</app-modal>

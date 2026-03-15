@@ -1,0 +1,93 @@
+.card {
+	background-color: var(--card);
+	position: relative;
+}
+
+/* Hover / focus effects for recipe cards */
+.recipe-card {
+	cursor: pointer;
+	transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+	border: 1px solid transparent;
+	overflow: visible; /* allow expanded panel to render outside card */
+}
+
+.recipe-card:hover,
+.recipe-card:focus-visible {
+	transform: translateY(-3px);
+	box-shadow: 0 6px 24px rgba(0,0,0,.18);
+	border-color: color-mix(in oklch, var(--foreground) 12%, transparent);
+}
+
+/* Ensure expanded drawer is above adjacent cards; also raise on hover/focus */
+.recipe-card:hover,
+.recipe-card:focus-visible,
+.recipe-card.expanded {
+	z-index: 100;
+}
+
+.recipe-card-img {
+	transition: filter .25s ease, scale .25s ease;
+}
+.recipe-card:hover .recipe-card-img,
+.recipe-card:focus-visible .recipe-card-img {
+	filter: brightness(0.9) saturate(1.05);
+	scale: 1.02;
+}
+
+.card-title {
+	font-family: var(--font-serif);
+}
+
+.btn-edit,
+.btn-delete {
+	background: transparent;
+	border: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--foreground);
+	transition: background-color .15s ease, color .15s ease;
+}
+
+.btn-edit:hover,
+.btn-edit:focus-visible {
+	background-color: color-mix(in oklch, var(--foreground) 12%, transparent);
+}
+
+.btn-delete {
+	color: var(--destructive);
+}
+
+.btn-delete:hover,
+.btn-delete:focus-visible {
+	background-color: var(--destructive);
+	color: var(--destructive-foreground);
+}
+
+/* Chevron expand toggle */
+.btn-toggle {
+	background: transparent;
+	border: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--foreground);
+	transition: background-color .15s ease, color .15s ease;
+}
+
+.btn-toggle:hover,
+.btn-toggle:focus-visible {
+	background-color: color-mix(in oklch, var(--foreground) 12%, transparent);
+}
+
+.card-expanded-panel {
+	max-height: 260px;
+	overflow: auto;
+}
+
+.card-expanded-panel .panel-title {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+

@@ -1,0 +1,48 @@
+<div class="card h-100 shadow-sm" [class.recipe-card]="!preview"
+  [routerLink]="!preview ? ['/recipes', recipe?.id] : null"
+  [attr.aria-label]="'View recipe ' + name" tabindex="0">
+  <div class="ratio ratio-1x1 rounded-top overflow-hidden">
+    <img class="w-100 h-100 d-block object-fit-cover recipe-card-img" [src]="picture || placeholder"
+      [alt]="name || 'Image'" (error)="onImgError($event)" />
+  </div>
+  <div class="card-body d-flex flex-column mt-3 p-3">
+    <div class="d-flex justify-content-between align-items-center mb-1 gap-2">
+      <h4 class="card-title mb-0 fw-bold flex-grow-1">{{ name }}</h4>
+      <div class="d-flex gap-1 flex-shrink-0">
+        <button type="button" class="btn p-1 p-md-2 lh-1 flex-shrink-0 shadow-none border-0 btn-toggle"
+          (click)="toggleExpanded($event)" [attr.aria-expanded]="expanded" aria-label="Toggle recipe details">
+          <span [style.transform]="expanded ? 'rotate(180deg)' : 'none'" style="display:inline-block"><ng-icon
+              name="bootstrapChevronDown"></ng-icon></span>
+        </button>
+        @if (!preview) {
+        <button type="button" class="btn p-1 p-md-2 lh-1 flex-shrink-0 shadow-none border-0 btn-edit"
+          (click)="$event.stopPropagation()"
+          [routerLink]="['/recipes', recipe?.id, 'edit']">
+          <ng-icon name="bootstrapPencil"></ng-icon>
+        </button>
+        <button type="button" class="btn p-1 p-md-2 lh-1 flex-shrink-0 shadow-none border-0 btn-delete"
+          (click)="onDeleteClick($event)">
+          <ng-icon name="bootstrapTrash"></ng-icon>
+        </button>
+        }
+      </div>
+    </div>
+    <p class="card-text text-body-secondary mb-2">
+      {{ ingredientCount }} ingredient{{ ingredientCount === 1 ? '' : 's' }}
+    </p>
+    @if (expanded) {
+    <div
+      class="card-expanded-panel small position-absolute start-0 end-0 top-100 mt-1 z-3 bg-body border rounded-3 shadow p-2">
+      <div class="panel-title text-body fw-semibold mb-2">Ingredients:</div>
+      <ul class="mb-0 ps-3">
+        @for (ri of recipe?.ingredients; track ri.id) {
+        <li class="d-flex justify-content-between py-2 border-bottom">
+          <span>{{ ri.name }}</span>
+          <span class="text-body-secondary">{{ ri.quantity }} {{ ri.unitOfMeasurement }}</span>
+        </li>
+        }
+      </ul>
+    </div>
+    }
+  </div>
+</div>

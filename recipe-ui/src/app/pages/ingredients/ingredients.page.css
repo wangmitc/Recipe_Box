@@ -1,0 +1,60 @@
+/* Limit input width */
+.ingredient-input {
+  max-width: 850px;
+}
+
+.ingredient-input input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.25rem color-mix(in oklch, var(--primary) 25%, transparent);
+}
+
+@media (max-width: 768px) {
+  .ingredient-input {
+    max-width: 400px;
+  }
+}
+
+/* Add Ingredient card custom styles */
+.add-ingredient-card {
+  border: 2px dashed var(--sidebar-ring);
+  background-color: var(--card);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.add-ingredient-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 80%, transparent);
+}
+
+.card-btn-icon {
+  font-size: 4rem;
+  color: var(--sidebar-ring);
+  transition: color 0.2s ease;
+}
+
+.add-ingredient-card:hover .card-btn-icon {
+  color: color-mix(in oklab, var(--primary) 80%, transparent);
+}
+
+.card-btn-text {
+  color: var(--sidebar-ring);
+  transition: color 0.2s ease;
+}
+
+.add-ingredient-card:hover .card-btn-text {
+  color: color-mix(in oklab, var(--primary) 80%, transparent);
+}
+
+.add-ingredient-card .ratio {
+  height: 100%;
+}
+
+/* Recipe usage modal list */
+.recipe-usage-list {
+  max-height: 25rem;
+}
+
+.recipe-thumbnail {
+  width: 3.75rem;
+  height: 3.75rem;
+}

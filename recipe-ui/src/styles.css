@@ -1,0 +1,181 @@
+/* Global font setup: Inter (variable) and Merriweather (static variants) */
+
+/* Inter variable font (normal) */
+@font-face {
+	font-family: 'Inter';
+	src: url('/assets/fonts/inter/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Inter variable font (italic) */
+@font-face {
+	font-family: 'Inter';
+	src: url('/assets/fonts/inter/Inter-Italic-VariableFont_opsz,wght.ttf') format('truetype');
+	font-weight: 100 900;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* Merriweather variable fonts (normal + italic) */
+@font-face {
+	font-family: 'Merriweather';
+	src: url('/assets/fonts/merriweather/Merriweather-VariableFont_opsz,wdth,wght.ttf') format('truetype');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Merriweather';
+	src: url('/assets/fonts/merriweather/Merriweather-Italic-VariableFont_opsz,wdth,wght.ttf') format('truetype');
+	font-weight: 100 900;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* Convenience variables and base usage */
+:root {
+	--font-sans: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+	--font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+	/* Shared layout cap for navbar + pages */
+	--app-max-width: 1600px;
+	/* Theme color tokens (ported from React project) */
+	--background: oklch(0.9578 0.0265 74.76);
+	--foreground: oklch(0.25 0.02 60);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.25 0.02 60);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.25 0.02 60);
+	--primary: oklch(0.55 0.15 45);
+	--primary-foreground: oklch(0.99 0 0);
+	--secondary: oklch(0.92 0.02 85);
+	--secondary-foreground: oklch(0.25 0.02 60);
+	--muted: oklch(0.95 0.01 85);
+	--muted-foreground: oklch(0.5 0.02 60);
+	--accent: oklch(0.88 0.08 120);
+	--accent-foreground: oklch(0.25 0.02 60);
+	--destructive: oklch(0.577 0.245 27.325);
+	--destructive-foreground: oklch(0.985 0 0);
+	--border: oklch(0.88 0.02 85);
+	--input: oklch(0.92 0.02 85);
+	--ring: oklch(0.55 0.15 45);
+	--chart-1: oklch(0.646 0.222 41.116);
+	--chart-2: oklch(0.6 0.118 184.704);
+	--chart-3: oklch(0.398 0.07 227.392);
+	--chart-4: oklch(0.828 0.189 84.429);
+	--chart-5: oklch(0.769 0.188 70.08);
+	--radius: 0.5rem;
+	--sidebar: oklch(0.985 0 0);
+	--sidebar-foreground: oklch(0.145 0 0);
+	--sidebar-primary: oklch(0.205 0 0);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.97 0 0);
+	--sidebar-accent-foreground: oklch(0.205 0 0);
+	--sidebar-border: oklch(0.922 0 0);
+	--sidebar-ring: oklch(0.708 0 0);
+
+	/* Bootstrap variable mappings so Bootstrap components use our theme */
+	--bs-body-bg: var(--background);
+	--bs-body-color: var(--foreground);
+	--bs-border-color: var(--border);
+	--bs-primary: var(--primary);
+	--bs-secondary: var(--secondary);
+
+	/* Toast (notifications) color variables */
+	--success-bg: #198754;
+	--on-success-bg: #ffffff;
+	--error-bg: #dc3545;
+	--on-error-bg: #ffffff;
+	--info-bg: #0dcaf0;
+	--on-info-bg: #ffffff;
+}
+
+html, body {
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Optional: use Merriweather for headings */
+h1, h2, h3 {
+	font-family: var(--font-serif);
+}
+
+/* Vanilla CSS equivalents for common utilities */
+*, *::before, *::after {
+	border-color: var(--border);
+	outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
+}
+
+/* Apply theme background and foreground to body + the warm paper texture */
+body {
+	background-color: var(--background);
+	color: var(--foreground);
+	background-image: linear-gradient(
+		180deg,
+		oklch(0.98 0.015 85) 0%,
+		oklch(0.96 0.025 75) 50%,
+		oklch(0.95 0.03 70) 100%
+	);
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-blend-mode: normal;
+}
+
+/* Unified responsive page container for navbar and content */
+.app-container {
+	/* Center the content and cap width */
+	width: 100%;
+	max-width: var(--app-max-width);
+	margin-inline: auto;
+	/* Fluid side padding that grows smoothly with viewport but is 0 at very small sizes */
+	padding-left: clamp(0rem, 4vw, 2rem);
+	padding-right: clamp(0rem, 4vw, 2rem);
+}
+
+/* Optional helpers if you want class-based control without Tailwind */
+.bg-background { background-color: var(--background); }
+.text-foreground { color: var(--foreground); }
+.border-border { border-color: var(--border); }
+
+/* Custom width utilities (percent-based) */
+.w-10 { width: 10% !important; }
+.w-15 { width: 15% !important; }
+.w-20 { width: 20% !important; }
+
+/* Make Bootstrap primary button use our theme primary color */
+.btn-primary {
+	--bs-btn-color: var(--primary-foreground);
+	--bs-btn-bg: var(--primary);
+	--bs-btn-border-color: var(--primary);
+
+	/* Hover/active shades */
+	--bs-btn-hover-bg: color-mix(in oklch, var(--primary) 90%, black);
+	--bs-btn-hover-border-color: color-mix(in oklch, var(--primary) 88%, black);
+	--bs-btn-active-bg: color-mix(in oklch, var(--primary) 80%, black);
+	--bs-btn-active-border-color: color-mix(in oklch, var(--primary) 78%, black);
+
+	--bs-btn-disabled-bg: var(--primary);
+	--bs-btn-disabled-border-color: var(--primary);
+}
+
+.btn-save {
+	--bs-btn-color: var(--sidebar-foreground);
+	--bs-btn-bg: color-mix(in oklch, var(--sidebar-ring) 30%, white);
+	--bs-btn-border-color: var(--sidebar-ring);
+	/* Hover/active shades */
+	/* make accent more opaque */
+	--bs-btn-hover-bg: color-mix(in oklch, var(--accent) 90%, transparent);
+	--bs-btn-hover-border-color:  var(--sidebar-ring);
+}
+
+.btn-cancel {
+	--bs-btn-color: var(--foreground);
+	--bs-btn-border-color: var(--sidebar-ring);
+
+	/* make lighter and increase opacity */
+	--bs-btn-hover-bg: color-mix(in oklab, var(--primary) 20%, transparent);
+	--bs-btn-hover-border-color:  var(--sidebar-ring);
+}

@@ -1,0 +1,23 @@
+.toast-container {
+  z-index: 9999;
+}
+
+.toast {
+  min-width: 250px;
+  margin-bottom: 0.5rem;
+}
+
+.toast-success {
+  background-color: var(--success-bg);
+  color: var(--on-success-bg);
+}
+
+.toast-error {
+  background-color: var(--error-bg);
+  color: var(--on-error-bg);
+}
+
+.toast-info {
+  background-color: var(--info-bg);
+  color: var(--on-info-bg);
+}

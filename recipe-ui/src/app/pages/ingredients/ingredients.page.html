@@ -1,0 +1,44 @@
+<app-entity-list-shell [title]="'My Pantry'"
+	[subtitle]="'Manage your ingredients and keep track of what you have on hand'" [addButtonText]="'Add Ingredient'"
+	[addButtonLink]="['/ingredients','add']" [searchPlaceholder]="'Search ingredients...'"
+	[itemsLength]="ingredients.length" [loading]="loading" (search)="onSearch($event)">
+	@for (ingredient of ingredients; track ingredient.id) {
+	<div class="col-12 col-sm-6 col-lg-4 col-xl-3" grid>
+		<app-ingredient-list-card [ingredient]="ingredient" (delete)="onDeleteIngredient($event)"></app-ingredient-list-card>
+	</div>
+	}
+	<div class="col-12 col-sm-6 col-lg-4 col-xl-3" grid>
+		<app-add-entity-card [label]="'Ingredient'" [link]="['/ingredients','add']"></app-add-entity-card>
+	</div>
+</app-entity-list-shell>
+
+<!-- Delete Confirmation Modal -->
+<app-confirm-delete-modal [isOpen]="isDeleteModalOpen" [name]="ingredientToDelete?.name || ''" entityLabel="ingredient"
+	(cancelled)="closeDeleteModal()" (confirmed)="confirmDelete()"></app-confirm-delete-modal>
+
+<!-- Recipe Usage Warning Modal -->
+<app-modal [isOpen]="isRecipeUsageModalOpen" title="Cannot Delete Ingredient" [buttons]="recipeUsageModalButtons"
+	(modalClosed)="closeRecipeUsageModal()">
+	<div class="mb-3">
+		<strong>{{ ingredientToDelete?.name }}</strong> cannot be deleted because it is used in the following {{
+		recipesUsingIngredient.length === 1 ? 'recipe' : 'recipes' }}:
+	</div>
+	<div class="list-group overflow-y-auto recipe-usage-list">
+		@for (recipe of recipesUsingIngredient; track recipe.id) {
+		<div class="list-group-item d-flex align-items-center gap-3">
+			<img [src]="recipe.picture || placeholder" [alt]="recipe.name"
+				class="rounded object-fit-cover recipe-thumbnail">
+			<div class="flex-grow-1">
+				<h6 class="mb-0">{{ recipe.name }}</h6>
+				<small class="text-muted">
+					Uses {{ recipe.quantity }} {{ recipe.unitOfMeasurement }}
+				</small>
+			</div>
+		</div>
+		}
+	</div>
+	<div class="mt-3 text-body-secondary">
+		<small>Please remove this ingredient from {{ recipesUsingIngredient.length === 1 ? 'this recipe' : 'these
+			recipes' }} before deleting it.</small>
+	</div>
+</app-modal>

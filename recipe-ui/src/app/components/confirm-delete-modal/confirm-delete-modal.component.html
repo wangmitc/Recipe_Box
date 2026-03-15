@@ -1,0 +1,5 @@
+<app-modal [isOpen]="isOpen" [title]="'Delete ' + entityLabel" [buttons]="buttons" (modalClosed)="cancelled.emit()">
+  <p class="mb-0">
+    Are you sure you want to delete <strong>{{ name }}</strong>? This action cannot be undone.
+  </p>
+</app-modal>
